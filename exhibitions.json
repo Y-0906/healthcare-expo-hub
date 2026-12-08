@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 09:50:52",
+  "updatedAt": "2026-12-08 10:26:08",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -53,34 +53,74 @@
       "website": "https://www.chanchao.com.tw/ATLIFE/",
       "sourceUrl": "https://www.chanchao.com.tw/ATLIFE/",
       "cancelled": false
+    },
+    {
+      "title": "日本國際福祉機器展",
+      "originalTitle": "日本國際福祉機器展",
+      "country": "日本",
+      "city": "東京",
+      "venue": "",
+      "region": "international",
+      "startDate": null,
+      "endDate": null,
+      "categories": [
+        "輔具",
+        "長照"
+      ],
+      "website": "https://hcr.or.jp/en/",
+      "sourceUrl": "https://hcr.or.jp/en/",
+      "cancelled": false
+    },
+    {
+      "title": "台灣醫療科技展",
+      "originalTitle": "台灣醫療科技展",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "",
+      "region": "domestic",
+      "startDate": null,
+      "endDate": null,
+      "categories": [
+        "智慧醫療",
+        "長照"
+      ],
+      "website": "https://expo.taiwan-healthcare.org/zh/",
+      "sourceUrl": "https://expo.taiwan-healthcare.org/zh/",
+      "cancelled": false
+    },
+    {
+      "title": "新加坡亞洲國際醫療展",
+      "originalTitle": "新加坡亞洲國際醫療展",
+      "country": "新加坡",
+      "city": "新加坡",
+      "venue": "",
+      "region": "international",
+      "startDate": null,
+      "endDate": null,
+      "categories": [
+        "智慧醫療",
+        "輔具",
+        "長照"
+      ],
+      "website": "https://www.medicalfair-asia.com/",
+      "sourceUrl": "https://www.medicalfair-asia.com/",
+      "cancelled": false
     }
   ],
   "updateReport": {
-    "successfulSources": 3,
+    "successfulSources": 6,
     "failedSources": [
-      {
-        "url": "https://hcr.or.jp/en/",
-        "error": "未找到可辨識的展覽資料"
-      },
       {
         "url": "https://www.medicaltaiwan.com.tw/zh-tw/menu/089055A5365EB33CD0636733C6861689/info.html",
         "error": "來源不允許自動擷取"
-      },
-      {
-        "url": "https://expo.taiwan-healthcare.org/zh/",
-        "error": "未找到可辨識的展覽資料"
       },
       {
         "url": "https://www.himssconference.com/",
         "error": "來源不允許自動擷取"
       },
       {
-        "url": "https://www.medicalfair-asia.com/",
-        "error": "未找到可辨識的展覽資料"
-      },
-      {
         "url": "https://www.kimes.kr/",
-        "error": "未找到可辨識的展覽資料"
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
       },
       {
         "url": "https://gies.hk/",
