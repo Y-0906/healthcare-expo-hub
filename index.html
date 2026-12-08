@@ -450,9 +450,121 @@ for (let i = 1; i <= 12; i++) {
     option.textContent = `${i} 月`;
     $("month").appendChild(option);
 }
-
 document.querySelectorAll("[data-category]").forEach(button => {
     button.addEventListener("click", () => {
 
         document.querySelectorAll("[data-category]")
-            .forEach(b => b.classList.remove
+            .forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.category;
+
+        render();
+    });
+});
+
+$("search").addEventListener("input", render);
+
+["region", "country", "year", "month", "status"]
+    .forEach(id => {
+        $(id).addEventListener("change", render);
+    });
+
+$("reset").addEventListener("click", () => {
+
+    $("search").value = "";
+
+    ["region", "country", "year", "month", "status"]
+        .forEach(id => {
+            $(id).value = "";
+        });
+
+    selectedCategory = "";
+
+    document.querySelectorAll("[data-category]")
+        .forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.category === ""
+            );
+        });
+
+    render();
+});
+
+async function loadExhibitions() {
+
+    try {
+
+        const response = await fetch(
+            "./exhibitions.json",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "HTTP " + response.status
+            );
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.exhibitions)) {
+            throw new Error("展覽資料格式錯誤");
+        }
+
+        exhibitions = data.exhibitions;
+
+        const countries = [...new Set(
+            exhibitions
+                .map(e => e.country)
+                .filter(Boolean)
+        )].sort();
+
+        const years = [...new Set(
+            exhibitions
+                .map(e => e.startDate?.slice(0, 4))
+                .filter(Boolean)
+        )].sort();
+
+        addOptions("country", countries);
+        addOptions("year", years);
+
+        $("lastUpdated").textContent =
+            "資料最後更新：" +
+            (data.updatedAt || "尚未更新");
+
+        dataLoaded = true;
+
+        updateStats();
+        render();
+
+        console.log(
+            "成功載入展覽資料：",
+            exhibitions.length
+        );
+
+    } catch (error) {
+
+        console.error("資料讀取失敗：", error);
+
+        $("expoList").innerHTML =
+            '<div class="notice">' +
+            '展覽資料讀取失敗，請稍後重新整理。' +
+            '</div>';
+
+        $("lastUpdated").textContent =
+            "資料讀取失敗";
+
+        $("resultCount").textContent =
+            error.message;
+    }
+}
+
+loadExhibitions();
+
+</script>
+
+</body>
+</html>
