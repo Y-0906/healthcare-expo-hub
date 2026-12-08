@@ -12,5 +12,61 @@
     "country": "日本",
     "city": "東京",
     "categories": ["輔具", "長照"]
+  },
+  {
+    "url": "https://www.medicaltaiwan.com.tw/zh-tw/menu/089055A5365EB33CD0636733C6861689/info.html",
+    "titleZh": "台灣國際醫療暨健康照護展",
+    "country": "台灣",
+    "city": "台北",
+    "categories": ["輔具", "長照", "智慧醫療", "遠距醫療"]
+  },
+  {
+    "url": "https://expo.taiwan-healthcare.org/zh/",
+    "titleZh": "台灣醫療科技展",
+    "country": "台灣",
+    "city": "台北",
+    "categories": ["智慧醫療", "長照"]
+  },
+  {
+    "url": "https://www.rehacare.com/",
+    "titleZh": "德國國際復健暨輔具展 REHACARE",
+    "country": "德國",
+    "city": "杜塞道夫",
+    "categories": ["輔具", "長照"]
+  },
+  {
+    "url": "https://www.medica-tradefair.com/",
+    "titleZh": "德國國際醫療器材展 MEDICA",
+    "country": "德國",
+    "city": "杜塞道夫",
+    "categories": ["智慧醫療", "遠距醫療", "輔具"]
+  },
+  {
+    "url": "https://www.himssconference.com/",
+    "titleZh": "美國 HIMSS 全球健康資訊科技展",
+    "country": "美國",
+    "city": "",
+    "categories": ["智慧醫療", "遠距醫療"]
+  },
+  {
+    "url": "https://www.medicalfair-asia.com/",
+    "titleZh": "新加坡亞洲國際醫療展",
+    "country": "新加坡",
+    "city": "新加坡",
+    "categories": ["輔具", "智慧醫療", "長照"]
+  },
+  {
+    "url": "https://www.kimes.kr/",
+    "titleZh": "韓國國際醫療器材暨醫院設備展",
+    "country": "韓國",
+    "city": "首爾",
+    "categories": ["輔具", "智慧醫療"]
+  },
+  {
+    "url": "https://gies.hk/",
+    "titleZh": "香港樂齡科技博覽暨高峰會",
+    "country": "香港",
+    "city": "香港",
+    "categories": ["輔具", "長照", "智慧醫療"]
   }
 ]
