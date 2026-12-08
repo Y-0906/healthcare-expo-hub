@@ -1,6 +1,9 @@
 import json
+import re
+import unicodedata
 import urllib.request
 import urllib.robotparser
+
 from html.parser import HTMLParser
 from datetime import datetime, date
 from pathlib import Path
@@ -8,6 +11,7 @@ from zoneinfo import ZoneInfo
 from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parent.parent
+
 DATA_FILE = ROOT / "exhibitions.json"
 SOURCE_FILE = ROOT / "sources.json"
 
@@ -37,6 +41,10 @@ KEYWORDS = {
     ]
 }
 
+
+# =====================================
+# JSON-LD 結構化資料解析
+# =====================================
 
 class EventParser(HTMLParser):
 
@@ -70,27 +78,150 @@ class EventParser(HTMLParser):
                 pass
 
 
+# =====================================
+# HTML 網頁文字解析
+# =====================================
+
+class VisibleTextParser(HTMLParser):
+
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.hidden = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "template"):
+            self.hidden += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "template"):
+            self.hidden = max(0, self.hidden - 1)
+
+    def handle_data(self, data):
+        if not self.hidden:
+            if data.strip():
+                self.parts.append(data.strip())
+
+
+def extract_html_events(html, source):
+
+    parser = VisibleTextParser()
+    parser.feed(html)
+
+    text = unicodedata.normalize(
+        "NFKC",
+        " ".join(parser.parts)
+    )
+
+    text = re.sub(r"\s+", " ", text)
+
+    url = source["url"].lower()
+
+    # 台灣輔具暨長期照護大展
+    if "chanchao.com.tw/atlife" in url:
+
+        pattern = (
+            r"展覽日期\s*(?:日期\s*)?[:：]?\s*"
+            r"(\d{4})\s*[/.-]\s*"
+            r"(\d{1,2})\s*[/.-]\s*"
+            r"(\d{1,2})"
+            r"\s*(?:\([^)]*\))?\s*"
+            r"[-–—~～至]\s*"
+            r"(?:(\d{4})\s*[/.-]\s*)?"
+            r"(\d{1,2})\s*[/.-]\s*"
+            r"(\d{1,2})"
+        )
+
+        match = re.search(pattern, text)
+
+        if not match:
+            print("ATLife：未找到符合格式的展覽日期")
+            return []
+
+        y, m, d, ey, em, ed = match.groups()
+
+        start = date(
+            int(y),
+            int(m),
+            int(d)
+        )
+
+        end = date(
+            int(ey or y),
+            int(em),
+            int(ed)
+        )
+
+        if end < start:
+            raise ValueError("展覽日期異常")
+
+        venue_match = re.search(
+            r"展覽地點\s*[:：]?\s*(.*?)\s*地址",
+            text
+        )
+
+        venue = (
+            venue_match.group(1).strip()
+            if venue_match else ""
+        )
+
+        print("ATLife HTML 解析成功")
+        print("開始日期：", start)
+        print("結束日期：", end)
+
+        return [{
+            "name": source["titleZh"],
+            "startDate": start.isoformat(),
+            "endDate": end.isoformat(),
+            "url": source["url"],
+            "location": {
+                "name": venue
+            }
+        }]
+
+    return []
+
+
+# =====================================
+# 讀取 JSON
+# =====================================
+
 def read_json(path):
+
     return json.loads(
         path.read_text(encoding="utf-8")
     )
 
 
+# =====================================
+# 讀取官方網站
+# =====================================
+
 def fetch_page(url):
+
     robots = urllib.robotparser.RobotFileParser()
-    robots.set_url(urljoin(url, "/robots.txt"))
+
+    robots.set_url(
+        urljoin(url, "/robots.txt")
+    )
+
     robots.read()
 
     if not robots.can_fetch(USER_AGENT, url):
-        raise RuntimeError("來源不允許自動擷取")
+        raise RuntimeError(
+            "來源不允許自動擷取"
+        )
 
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": USER_AGENT}
+        headers={
+            "User-Agent": USER_AGENT
+        }
     )
 
     with urllib.request.urlopen(
-        request, timeout=30
+        request,
+        timeout=30
     ) as response:
 
         encoding = (
@@ -99,16 +230,24 @@ def fetch_page(url):
         )
 
         return response.read().decode(
-            encoding, errors="replace"
+            encoding,
+            errors="replace"
         )
 
 
+# =====================================
+# 尋找結構化展覽資料
+# =====================================
+
 def find_events(data):
+
     if isinstance(data, list):
+
         for item in data:
             yield from find_events(item)
 
     elif isinstance(data, dict):
+
         types = data.get("@type", [])
 
         if isinstance(types, str):
@@ -125,34 +264,58 @@ def find_events(data):
             yield data
 
         for value in data.values():
+
             if isinstance(value, (list, dict)):
                 yield from find_events(value)
 
 
+# =====================================
+# 自動分類
+# =====================================
+
 def classify(text):
+
     text = text.lower()
 
     return [
         category
         for category, words in KEYWORDS.items()
-        if any(word.lower() in text for word in words)
+        if any(
+            word.lower() in text
+            for word in words
+        )
     ]
 
 
+# =====================================
+# 日期驗證
+# =====================================
+
 def valid_date(value):
+
     try:
+
         return date.fromisoformat(
             str(value)[:10]
         ).isoformat()
+
     except ValueError:
+
         return None
 
+
+# =====================================
+# 統一展覽資料格式
+# =====================================
 
 def normalize(event, source):
 
     name = event.get("name", "")
 
-    if not isinstance(name, str) or not name.strip():
+    if not isinstance(name, str):
+        return None
+
+    if not name.strip():
         return None
 
     description = str(
@@ -167,8 +330,16 @@ def normalize(event, source):
     if not categories:
         return None
 
-    start = valid_date(event.get("startDate"))
-    end = valid_date(event.get("endDate"))
+    start = valid_date(
+        event.get("startDate")
+    )
+
+    end = valid_date(
+        event.get("endDate")
+    )
+
+    if not start:
+        return None
 
     if start and end and end < start:
         raise ValueError("展覽日期異常")
@@ -193,9 +364,14 @@ def normalize(event, source):
     if not isinstance(website, str):
         website = source["url"]
 
-    website = urljoin(source["url"], website)
+    website = urljoin(
+        source["url"],
+        website
+    )
 
-    status = str(event.get("eventStatus", ""))
+    status = str(
+        event.get("eventStatus", "")
+    )
 
     return {
         "title": source.get("titleZh") or name,
@@ -218,24 +394,43 @@ def normalize(event, source):
     }
 
 
+# =====================================
+# 重複資料辨識
+# =====================================
+
 def event_key(event):
+
     return (
-        event.get("sourceUrl", event.get("website", "")),
-        event.get("originalTitle", event.get("title", "")),
+        event.get(
+            "sourceUrl",
+            event.get("website", "")
+        ),
+        event.get(
+            "originalTitle",
+            event.get("title", "")
+        ),
         event.get("startDate") or ""
     )
 
 
+# =====================================
+# 主要自動蒐集程式
+# =====================================
+
 def main():
 
-    print("開始蒐集展覽資訊")
+    print("=" * 40)
+    print("展覽自動蒐集引擎 V2")
+    print("=" * 40)
 
     old_data = read_json(DATA_FILE)
     sources = read_json(SOURCE_FILE)
 
     exhibitions = {
         event_key(event): event
-        for event in old_data.get("exhibitions", [])
+        for event in old_data.get(
+            "exhibitions", []
+        )
     }
 
     success = 0
@@ -246,6 +441,8 @@ def main():
         url = source["url"]
 
         try:
+
+            print("-" * 40)
             print("讀取來源：", url)
 
             html = fetch_page(url)
@@ -255,71 +452,34 @@ def main():
 
             found = {}
 
+            # 第一階段：JSON-LD
+
             for document in parser.documents:
+
                 for event in find_events(document):
 
                     normalized = normalize(
-                        event, source
+                        event,
+                        source
                     )
 
                     if normalized:
-                        found[event_key(normalized)] = normalized
+
+                        found[
+                            event_key(normalized)
+                        ] = normalized
+
+            # 第二階段：HTML 網頁解析
 
             if not found:
-                raise RuntimeError(
-                    "未找到可辨識的結構化展覽資料"
-                )
 
-            exhibitions.update(found)
-            success += 1
+                print("切換 HTML 解析模式")
 
-            print("取得展覽：", len(found))
+                for event in extract_html_events(
+                    html,
+                    source
+                ):
 
-        except Exception as error:
-
-            failures.append({
-                "url": url,
-                "error": str(error)
-            })
-
-            print("來源讀取失敗：", error)
-
-    if success == 0:
-        raise RuntimeError(
-            "沒有成功的資料來源，保留原有資料"
-        )
-
-    result = {
-        "updatedAt": datetime.now(
-            ZoneInfo("Asia/Taipei")
-        ).strftime("%Y-%m-%d %H:%M:%S"),
-        "exhibitions": sorted(
-            exhibitions.values(),
-            key=lambda e: e.get("startDate") or "9999"
-        ),
-        "updateReport": {
-            "successfulSources": success,
-            "failedSources": failures
-        }
-    }
-
-    temp_file = DATA_FILE.with_suffix(".tmp")
-
-    temp_file.write_text(
-        json.dumps(
-            result,
-            ensure_ascii=False,
-            indent=2
-        ),
-        encoding="utf-8"
-    )
-
-    temp_file.replace(DATA_FILE)
-
-    print("展覽總數：", len(exhibitions))
-    print("成功來源：", success)
-    print("失敗來源：", len(failures))
-
-
-if __name__ == "__main__":
-    main()
+                    normalized = normalize(
+                        event,
+                        source
