@@ -483,3 +483,65 @@ def main():
                     normalized = normalize(
                         event,
                         source
+                    )
+
+                    if normalized:
+                        found[event_key(normalized)] = normalized
+
+            if not found:
+                raise RuntimeError(
+                    "未找到可辨識的展覽資料"
+                )
+
+            exhibitions.update(found)
+            success += 1
+
+            print("取得展覽：", len(found))
+
+        except Exception as error:
+            failures.append({
+                "url": url,
+                "error": str(error)
+            })
+
+            print("來源讀取失敗：", error)
+
+    if success == 0:
+        raise RuntimeError(
+            "沒有成功的資料來源，保留原有資料"
+        )
+
+    result = {
+        "updatedAt": datetime.now(
+            ZoneInfo("Asia/Taipei")
+        ).strftime("%Y-%m-%d %H:%M:%S"),
+        "exhibitions": sorted(
+            exhibitions.values(),
+            key=lambda e: e.get("startDate") or "9999"
+        ),
+        "updateReport": {
+            "successfulSources": success,
+            "failedSources": failures
+        }
+    }
+
+    temp_file = DATA_FILE.with_suffix(".tmp")
+
+    temp_file.write_text(
+        json.dumps(
+            result,
+            ensure_ascii=False,
+            indent=2
+        ),
+        encoding="utf-8"
+    )
+
+    temp_file.replace(DATA_FILE)
+
+    print("展覽總數：", len(exhibitions))
+    print("成功來源：", success)
+    print("失敗來源：", len(failures))
+
+
+if __name__ == "__main__":
+    main()
