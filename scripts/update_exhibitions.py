@@ -179,7 +179,18 @@ def extract_html_events(html, source):
             }
         }]
 
-    return []
+       # 其他官方展覽網站：暫時保留待確認資料
+    print("尚未辨識展覽日期，列入待確認")
+
+    return [{
+        "name": source["titleZh"],
+        "startDate": None,
+        "endDate": None,
+        "url": source["url"],
+        "location": {
+            "name": ""
+        }
+    }]
 
 
 # =====================================
@@ -338,8 +349,7 @@ def normalize(event, source):
         event.get("endDate")
     )
 
-    if not start:
-        return None
+    
 
     if start and end and end < start:
         raise ValueError("展覽日期異常")
