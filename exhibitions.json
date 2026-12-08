@@ -1,4 +1,32 @@
 {
-  "updatedAt": null,
-  "exhibitions": []
+  "updatedAt": "2026-12-08 09:21:31",
+  "exhibitions": [
+    {
+      "title": "臺灣輔具暨長期照護大展",
+      "originalTitle": "臺灣輔具暨長期照護大展",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館1樓",
+      "region": "domestic",
+      "startDate": "2027-05-13",
+      "endDate": "2027-05-16",
+      "categories": [
+        "智慧醫療",
+        "輔具",
+        "長照"
+      ],
+      "website": "https://www.chanchao.com.tw/ATLIFE/",
+      "sourceUrl": "https://www.chanchao.com.tw/ATLIFE/",
+      "cancelled": false
+    }
+  ],
+  "updateReport": {
+    "successfulSources": 1,
+    "failedSources": [
+      {
+        "url": "https://hcr.or.jp/en/",
+        "error": "未找到可辨識的展覽資料"
+      }
+    ]
+  }
 }
