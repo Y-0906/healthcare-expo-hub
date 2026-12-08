@@ -1,6 +1,41 @@
 {
-  "updatedAt": "2026-12-08 09:45:07",
+  "updatedAt": "2026-12-08 09:50:52",
   "exhibitions": [
+    {
+      "title": "德國國際復健暨輔具展 REHACARE",
+      "originalTitle": "REHACARE",
+      "country": "德國",
+      "city": "杜塞道夫",
+      "venue": "Messe Düsseldorf GmbH",
+      "region": "international",
+      "startDate": "2026-09-23",
+      "endDate": "2026-09-26",
+      "categories": [
+        "輔具",
+        "長照"
+      ],
+      "website": "https://www.rehacare.com/www.rehacare.com",
+      "sourceUrl": "https://www.rehacare.com/",
+      "cancelled": false
+    },
+    {
+      "title": "德國國際醫療器材展 MEDICA",
+      "originalTitle": "MEDICA",
+      "country": "德國",
+      "city": "杜塞道夫",
+      "venue": "Messe Düsseldorf GmbH",
+      "region": "international",
+      "startDate": "2026-11-16",
+      "endDate": "2026-11-19",
+      "categories": [
+        "智慧醫療",
+        "輔具",
+        "遠距醫療"
+      ],
+      "website": "https://www.medica-tradefair.com/",
+      "sourceUrl": "https://www.medica-tradefair.com/",
+      "cancelled": false
+    },
     {
       "title": "臺灣輔具暨長期照護大展",
       "originalTitle": "臺灣輔具暨長期照護大展",
@@ -21,11 +56,35 @@
     }
   ],
   "updateReport": {
-    "successfulSources": 1,
+    "successfulSources": 3,
     "failedSources": [
       {
         "url": "https://hcr.or.jp/en/",
         "error": "未找到可辨識的展覽資料"
+      },
+      {
+        "url": "https://www.medicaltaiwan.com.tw/zh-tw/menu/089055A5365EB33CD0636733C6861689/info.html",
+        "error": "來源不允許自動擷取"
+      },
+      {
+        "url": "https://expo.taiwan-healthcare.org/zh/",
+        "error": "未找到可辨識的展覽資料"
+      },
+      {
+        "url": "https://www.himssconference.com/",
+        "error": "來源不允許自動擷取"
+      },
+      {
+        "url": "https://www.medicalfair-asia.com/",
+        "error": "未找到可辨識的展覽資料"
+      },
+      {
+        "url": "https://www.kimes.kr/",
+        "error": "未找到可辨識的展覽資料"
+      },
+      {
+        "url": "https://gies.hk/",
+        "error": "來源不允許自動擷取"
       }
     ]
   }
