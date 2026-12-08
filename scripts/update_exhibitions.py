@@ -178,7 +178,49 @@ def extract_html_events(html, source):
                 "name": venue
             }
         }]
+    # 日本國際福祉機器展 HCR
+    if "hcr.or.jp" in url:
 
+        pattern = (
+            r"Dates:\s*"
+            r"([A-Za-z]+)\s+(\d{1,2})"
+            r"\s*(?:\([^)]*\))?\s*"
+            r"[-–—~]\s*"
+            r"(\d{1,2})"
+            r"\s*(?:\([^)]*\))?\s*,\s*"
+            r"(\d{4})"
+        )
+
+        match = re.search(pattern, text, re.I)
+
+        if match:
+            month, sd, ed, year = match.groups()
+
+            start = datetime.strptime(
+                f"{month} {sd} {year}",
+                "%B %d %Y"
+            ).date()
+
+            end = date(
+                start.year,
+                start.month,
+                int(ed)
+            )
+
+            if end < start:
+                raise ValueError("HCR 展覽日期異常")
+
+            print("HCR HTML 解析成功")
+
+            return [{
+                "name": source["titleZh"],
+                "startDate": start.isoformat(),
+                "endDate": end.isoformat(),
+                "url": source["url"],
+                "location": {
+                    "name": ""
+                }
+            }]
        # 其他官方展覽網站：暫時保留待確認資料
     print("尚未辨識展覽日期，列入待確認")
 
