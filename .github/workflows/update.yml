@@ -1,0 +1,54 @@
+name: Update Healthcare Exhibitions
+
+on:
+  schedule:
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: healthcare-expo-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update exhibitions
+        run: python scripts/update_exhibitions.py
+
+      - name: Save updated data
+        run: |
+          git config user.name "Healthcare Expo Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exhibitions.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Automatically update exhibitions"
+            git push
+          fi
+
+      - name: Prepare website
+        run: |
+          mkdir -p public
+          cp index.html exhibitions.json public/
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy website
+        uses: actions/deploy-pages@v4
