@@ -545,6 +545,20 @@ def main():
                     "未找到可辨識的展覽資料"
                 )
 
+            for new_event in found.values():
+                if not new_event.get("startDate") or not new_event.get("endDate"):
+                    continue
+
+                for old_key, old_event in list(exhibitions.items()):
+                    if (
+                        old_event.get("title") == new_event.get("title")
+                        and old_event.get("country") == new_event.get("country")
+                        and not old_event.get("startDate")
+                        and not old_event.get("endDate")
+                    ):
+                        del exhibitions[old_key]
+                        print("移除重複待確認資料：", old_event.get("title"))
+
             exhibitions.update(found)
             success += 1
 
