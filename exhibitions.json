@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 10:26:08",
+  "updatedAt": "2026-12-08 11:08:26",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -105,10 +105,27 @@
       "website": "https://www.medicalfair-asia.com/",
       "sourceUrl": "https://www.medicalfair-asia.com/",
       "cancelled": false
+    },
+    {
+      "title": "韓國國際醫療器材暨醫院設備展",
+      "originalTitle": "韓國國際醫療器材暨醫院設備展",
+      "country": "韓國",
+      "city": "首爾",
+      "venue": "",
+      "region": "international",
+      "startDate": null,
+      "endDate": null,
+      "categories": [
+        "智慧醫療",
+        "輔具"
+      ],
+      "website": "https://www.kimes.kr/",
+      "sourceUrl": "https://www.kimes.kr/",
+      "cancelled": false
     }
   ],
   "updateReport": {
-    "successfulSources": 6,
+    "successfulSources": 7,
     "failedSources": [
       {
         "url": "https://www.medicaltaiwan.com.tw/zh-tw/menu/089055A5365EB33CD0636733C6861689/info.html",
@@ -117,10 +134,6 @@
       {
         "url": "https://www.himssconference.com/",
         "error": "來源不允許自動擷取"
-      },
-      {
-        "url": "https://www.kimes.kr/",
-        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
       },
       {
         "url": "https://gies.hk/",
