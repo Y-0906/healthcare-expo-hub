@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://www.chanchao.com.tw/ATLIFE/",
+    "titleZh": "臺灣輔具暨長期照護大展",
+    "country": "台灣",
+    "city": "台北",
+    "categories": ["輔具", "長照", "智慧醫療"]
+  },
+  {
+    "url": "https://hcr.or.jp/en/",
+    "titleZh": "日本國際福祉機器展",
+    "country": "日本",
+    "city": "東京",
+    "categories": ["輔具", "長照"]
+  }
+]
