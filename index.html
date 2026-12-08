@@ -261,7 +261,7 @@ footer {
                 <option value="upcoming">即將開展</option>
                 <option value="ongoing">展覽中</option>
                 <option value="ended">已結束</option>
-                <option value="pending">日期待公布</option>
+                <option value="pending">日期待確認</option>
                 <option value="cancelled">已取消</option>
             </select>
 
@@ -326,7 +326,7 @@ const statusNames = {
     upcoming: "即將開展",
     ongoing: "展覽中",
     ended: "已結束",
-    pending: "日期待公布",
+    pending: "日期待確認",
     cancelled: "已取消"
 };
 
@@ -412,11 +412,13 @@ function render() {
 
             <h3>${escapeHTML(expo.title)}</h3>
 
-            <p>${escapeHTML(expo.originalTitle)}</p>
+           ${expo.originalTitle && expo.originalTitle !== expo.title
+    ? `<p>${escapeHTML(expo.originalTitle)}</p>`
+    : ""}
 
-            <p>📅 ${escapeHTML(expo.startDate || "待公布")}
-            ～ ${escapeHTML(expo.endDate || "待公布")}</p>
-
+            <p>📅 ${expo.startDate && expo.endDate
+    ? `${escapeHTML(expo.startDate)} ～ ${escapeHTML(expo.endDate)}`
+    : "展覽日期待確認"}</p>
             <p>📍 ${escapeHTML(expo.country)}
             ${escapeHTML(expo.city)}</p>
 
