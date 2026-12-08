@@ -1,0 +1,458 @@
+ 
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球醫療照護展覽資訊平台</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #f4f7fa;
+    color: #24364b;
+}
+
+header {
+    background: #12334c;
+    color: white;
+    padding: 20px 6%;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(120deg, #12334c, #148b89);
+    color: white;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    margin: 12px 0;
+}
+
+.hero p {
+    line-height: 1.8;
+    opacity: .9;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px;
+}
+
+.filters {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px #12334c0d;
+}
+
+input, select, button {
+    font: inherit;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce4eb;
+    border-radius: 9px;
+    background: white;
+    color: #24364b;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid #dce4eb;
+    border-radius: 25px;
+    padding: 10px 18px;
+    background: white;
+    color: #24364b;
+}
+
+button.active {
+    background: #148b89;
+    color: white;
+    border-color: #148b89;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 30px;
+    color: #148b89;
+    margin-bottom: 8px;
+}
+
+.expo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 24px;
+    border-top: 4px solid #148b89;
+    box-shadow: 0 4px 16px #12334c0a;
+}
+
+.card h3 {
+    line-height: 1.5;
+}
+
+.card p {
+    line-height: 1.7;
+}
+
+.tag {
+    display: inline-block;
+    background: #e4f5f3;
+    color: #167772;
+    border-radius: 20px;
+    padding: 5px 12px;
+    margin: 4px;
+    font-size: 13px;
+}
+
+.card a {
+    display: block;
+    margin-top: 20px;
+    padding: 12px;
+    background: #12334c;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.notice {
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    color: #64748b;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    Healthcare Expo Hub
+</header>
+
+<section class="hero">
+    <div>GLOBAL HEALTHCARE EXHIBITIONS</div>
+    <h1>全球醫療照護展覽資訊平台</h1>
+    <p>
+        探索全球輔具、長期照護、遠距醫療與智慧醫療展覽
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="stats">
+        <div class="stat">
+            <strong id="totalCount">0</strong>
+            全部展覽
+        </div>
+
+        <div class="stat">
+            <strong id="domesticCount">0</strong>
+            國內展覽
+        </div>
+
+        <div class="stat">
+            <strong id="internationalCount">0</strong>
+            國外展覽
+        </div>
+
+        <div class="stat">
+            <strong id="upcomingCount">0</strong>
+            即將開展
+        </div>
+    </section>
+
+    <section class="filters">
+
+        <input
+            id="search"
+            type="search"
+            aria-label="搜尋展覽"
+            placeholder="搜尋展覽名稱、國家、城市或關鍵字..."
+        >
+
+        <div class="filter-grid">
+
+            <select id="region" aria-label="展覽地區">
+                <option value="">全部地區</option>
+                <option value="domestic">國內展覽</option>
+                <option value="international">國外展覽</option>
+            </select>
+
+            <select id="country" aria-label="國家">
+                <option value="">全部國家</option>
+            </select>
+
+            <select id="year" aria-label="年份">
+                <option value="">全部年份</option>
+            </select>
+
+            <select id="month" aria-label="月份">
+                <option value="">全部月份</option>
+            </select>
+
+            <select id="status" aria-label="展覽狀態">
+                <option value="">全部狀態</option>
+                <option value="upcoming">即將開展</option>
+                <option value="ongoing">展覽中</option>
+                <option value="ended">已結束</option>
+                <option value="pending">日期待公布</option>
+                <option value="cancelled">已取消</option>
+            </select>
+
+        </div>
+
+        <div class="categories">
+            <button class="active" data-category="">全部</button>
+            <button data-category="輔具">輔具</button>
+            <button data-category="長照">長照</button>
+            <button data-category="遠距醫療">遠距醫療</button>
+            <button data-category="智慧醫療">智慧醫療</button>
+        </div>
+
+        <button id="reset">清除所有篩選</button>
+
+    </section>
+
+    <h2>展覽資訊</h2>
+
+    <p id="resultCount" aria-live="polite"></p>
+
+    <section id="expoList" class="expo-grid">
+        <div class="notice">正在讀取展覽資訊...</div>
+    </section>
+
+</main>
+
+<footer>
+    <p id="lastUpdated">資料更新系統尚未啟用</p>
+    <p>展覽日期及報名資訊以主辦單位官方公告為準。</p>
+    <p>© Healthcare Expo Hub</p>
+</footer>
+
+<script>
+let exhibitions = [];
+let selectedCategory = "";
+let dataLoaded = false;
+
+const $ = id => document.getElementById(id);
+
+function today() {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+}
+
+function getStatus(expo) {
+    if (expo.cancelled) return "cancelled";
+    if (!expo.startDate || !expo.endDate) return "pending";
+
+    const now = today();
+
+    if (now < expo.startDate) return "upcoming";
+    if (now > expo.endDate) return "ended";
+    return "ongoing";
+}
+
+const statusNames = {
+    upcoming: "即將開展",
+    ongoing: "展覽中",
+    ended: "已結束",
+    pending: "日期待公布",
+    cancelled: "已取消"
+};
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function safeURL(value) {
+    try {
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol)
+            ? url.href : "";
+    } catch {
+        return "";
+    }
+}
+
+function updateStats() {
+    $("totalCount").textContent = exhibitions.length;
+
+    $("domesticCount").textContent =
+        exhibitions.filter(e => e.region === "domestic").length;
+
+    $("internationalCount").textContent =
+        exhibitions.filter(e => e.region === "international").length;
+
+    $("upcomingCount").textContent =
+        exhibitions.filter(e => getStatus(e) === "upcoming").length;
+}
+
+function render() {
+    if (!dataLoaded) return;
+
+    const keyword = $("search").value.trim().toLowerCase();
+
+    const filtered = exhibitions.filter(expo => {
+
+        const text = [
+            expo.title,
+            expo.originalTitle,
+            expo.country,
+            expo.city,
+            ...(expo.categories || [])
+        ].join(" ").toLowerCase();
+
+        return (
+            (!keyword || text.includes(keyword)) &&
+            (!$("region").value || expo.region === $("region").value) &&
+            (!$("country").value || expo.country === $("country").value) &&
+            (!$("year").value || expo.startDate?.slice(0, 4) === $("year").value) &&
+            (!$("month").value || expo.startDate?.slice(5, 7) === $("month").value) &&
+            (!$("status").value || getStatus(expo) === $("status").value) &&
+            (!selectedCategory || (expo.categories || []).includes(selectedCategory))
+        );
+    });
+
+    filtered.sort((a, b) =>
+        (a.startDate || "9999").localeCompare(b.startDate || "9999")
+    );
+
+    $("resultCount").textContent =
+        `共找到 ${filtered.length} 場展覽`;
+
+    if (!filtered.length) {
+        $("expoList").innerHTML =
+            '<div class="notice">目前沒有符合條件的展覽資訊。</div>';
+        return;
+    }
+
+    $("expoList").innerHTML = filtered.map(expo => {
+
+        const url = safeURL(expo.website);
+
+        return `
+        <article class="card">
+            <span class="tag">${statusNames[getStatus(expo)]}</span>
+
+            <h3>${escapeHTML(expo.title)}</h3>
+
+            <p>${escapeHTML(expo.originalTitle)}</p>
+
+            <p>📅 ${escapeHTML(expo.startDate || "待公布")}
+            ～ ${escapeHTML(expo.endDate || "待公布")}</p>
+
+            <p>📍 ${escapeHTML(expo.country)}
+            ${escapeHTML(expo.city)}</p>
+
+            <p>${escapeHTML(expo.venue)}</p>
+
+            ${(expo.categories || []).map(category =>
+                `<span class="tag">${escapeHTML(category)}</span>`
+            ).join("")}
+
+            ${url ? `<a href="${escapeHTML(url)}"
+                target="_blank" rel="noopener noreferrer">
+                前往官方網站
+            </a>` : ""}
+        </article>
+        `;
+    }).join("");
+}
+
+function addOptions(id, values) {
+    values.forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        $(id).appendChild(option);
+    });
+}
+
+for (let i = 1; i <= 12; i++) {
+    const option = document.createElement("option");
+    option.value = String(i).padStart(2, "0");
+    option.textContent = `${i} 月`;
+    $("month").appendChild(option);
+}
+
+document.querySelectorAll("[data-category]").forEach(button => {
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll("[data-category]")
+            .forEach(b => b.classList.remove
