@@ -1,0 +1,325 @@
+import json
+import urllib.request
+import urllib.robotparser
+from html.parser import HTMLParser
+from datetime import datetime, date
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from urllib.parse import urljoin
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_FILE = ROOT / "exhibitions.json"
+SOURCE_FILE = ROOT / "sources.json"
+
+USER_AGENT = "HealthcareExpoHub"
+
+KEYWORDS = {
+    "輔具": [
+        "輔具", "復健", "輪椅", "assistive",
+        "rehabilitation", "wheelchair",
+        "rehacare", "福祉機器"
+    ],
+    "長照": [
+        "長照", "長期照護", "高齡", "銀髮",
+        "elderly", "aged care", "senior care",
+        "long-term care", "介護"
+    ],
+    "遠距醫療": [
+        "遠距醫療", "遠距照護", "telemedicine",
+        "telehealth", "remote patient monitoring",
+        "遠隔医療"
+    ],
+    "智慧醫療": [
+        "智慧醫療", "數位醫療", "醫療科技",
+        "digital health", "smart healthcare",
+        "health technology", "medical technology",
+        "医療DX"
+    ]
+}
+
+
+class EventParser(HTMLParser):
+
+    def __init__(self):
+        super().__init__()
+        self.active = False
+        self.buffer = []
+        self.documents = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+
+        if tag == "script":
+            if attrs.get("type") == "application/ld+json":
+                self.active = True
+                self.buffer = []
+
+    def handle_data(self, data):
+        if self.active:
+            self.buffer.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.active:
+            self.active = False
+
+            try:
+                self.documents.append(
+                    json.loads("".join(self.buffer))
+                )
+            except ValueError:
+                pass
+
+
+def read_json(path):
+    return json.loads(
+        path.read_text(encoding="utf-8")
+    )
+
+
+def fetch_page(url):
+    robots = urllib.robotparser.RobotFileParser()
+    robots.set_url(urljoin(url, "/robots.txt"))
+    robots.read()
+
+    if not robots.can_fetch(USER_AGENT, url):
+        raise RuntimeError("來源不允許自動擷取")
+
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": USER_AGENT}
+    )
+
+    with urllib.request.urlopen(
+        request, timeout=30
+    ) as response:
+
+        encoding = (
+            response.headers.get_content_charset()
+            or "utf-8"
+        )
+
+        return response.read().decode(
+            encoding, errors="replace"
+        )
+
+
+def find_events(data):
+    if isinstance(data, list):
+        for item in data:
+            yield from find_events(item)
+
+    elif isinstance(data, dict):
+        types = data.get("@type", [])
+
+        if isinstance(types, str):
+            types = [types]
+
+        if any(
+            str(t).split("/")[-1] in [
+                "Event",
+                "ExhibitionEvent",
+                "BusinessEvent"
+            ]
+            for t in types
+        ):
+            yield data
+
+        for value in data.values():
+            if isinstance(value, (list, dict)):
+                yield from find_events(value)
+
+
+def classify(text):
+    text = text.lower()
+
+    return [
+        category
+        for category, words in KEYWORDS.items()
+        if any(word.lower() in text for word in words)
+    ]
+
+
+def valid_date(value):
+    try:
+        return date.fromisoformat(
+            str(value)[:10]
+        ).isoformat()
+    except ValueError:
+        return None
+
+
+def normalize(event, source):
+
+    name = event.get("name", "")
+
+    if not isinstance(name, str) or not name.strip():
+        return None
+
+    description = str(
+        event.get("description", "")
+    )
+
+    categories = sorted(set(
+        classify(name + " " + description)
+        + source.get("categories", [])
+    ))
+
+    if not categories:
+        return None
+
+    start = valid_date(event.get("startDate"))
+    end = valid_date(event.get("endDate"))
+
+    if start and end and end < start:
+        raise ValueError("展覽日期異常")
+
+    location = event.get("location", {})
+
+    if isinstance(location, list):
+        location = location[0] if location else {}
+
+    if not isinstance(location, dict):
+        location = {}
+
+    address = location.get("address", {})
+
+    if not isinstance(address, dict):
+        address = {}
+
+    country = source.get("country", "")
+
+    website = event.get("url")
+
+    if not isinstance(website, str):
+        website = source["url"]
+
+    website = urljoin(source["url"], website)
+
+    status = str(event.get("eventStatus", ""))
+
+    return {
+        "title": source.get("titleZh") or name,
+        "originalTitle": name,
+        "country": country,
+        "city": source.get("city")
+            or address.get("addressLocality", ""),
+        "venue": location.get("name", ""),
+        "region": (
+            "domestic"
+            if country == "台灣"
+            else "international"
+        ),
+        "startDate": start,
+        "endDate": end,
+        "categories": categories,
+        "website": website,
+        "sourceUrl": source["url"],
+        "cancelled": "EventCancelled" in status
+    }
+
+
+def event_key(event):
+    return (
+        event.get("sourceUrl", event.get("website", "")),
+        event.get("originalTitle", event.get("title", "")),
+        event.get("startDate") or ""
+    )
+
+
+def main():
+
+    print("開始蒐集展覽資訊")
+
+    old_data = read_json(DATA_FILE)
+    sources = read_json(SOURCE_FILE)
+
+    exhibitions = {
+        event_key(event): event
+        for event in old_data.get("exhibitions", [])
+    }
+
+    success = 0
+    failures = []
+
+    for source in sources:
+
+        url = source["url"]
+
+        try:
+            print("讀取來源：", url)
+
+            html = fetch_page(url)
+
+            parser = EventParser()
+            parser.feed(html)
+
+            found = {}
+
+            for document in parser.documents:
+                for event in find_events(document):
+
+                    normalized = normalize(
+                        event, source
+                    )
+
+                    if normalized:
+                        found[event_key(normalized)] = normalized
+
+            if not found:
+                raise RuntimeError(
+                    "未找到可辨識的結構化展覽資料"
+                )
+
+            exhibitions.update(found)
+            success += 1
+
+            print("取得展覽：", len(found))
+
+        except Exception as error:
+
+            failures.append({
+                "url": url,
+                "error": str(error)
+            })
+
+            print("來源讀取失敗：", error)
+
+    if success == 0:
+        raise RuntimeError(
+            "沒有成功的資料來源，保留原有資料"
+        )
+
+    result = {
+        "updatedAt": datetime.now(
+            ZoneInfo("Asia/Taipei")
+        ).strftime("%Y-%m-%d %H:%M:%S"),
+        "exhibitions": sorted(
+            exhibitions.values(),
+            key=lambda e: e.get("startDate") or "9999"
+        ),
+        "updateReport": {
+            "successfulSources": success,
+            "failedSources": failures
+        }
+    }
+
+    temp_file = DATA_FILE.with_suffix(".tmp")
+
+    temp_file.write_text(
+        json.dumps(
+            result,
+            ensure_ascii=False,
+            indent=2
+        ),
+        encoding="utf-8"
+    )
+
+    temp_file.replace(DATA_FILE)
+
+    print("展覽總數：", len(exhibitions))
+    print("成功來源：", success)
+    print("失敗來源：", len(failures))
+
+
+if __name__ == "__main__":
+    main()
