@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 13:07:46",
+  "updatedAt": "2026-12-08 14:57:39",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -69,23 +69,6 @@
       ],
       "website": "https://hcr.or.jp/en/exhibitors/",
       "sourceUrl": "https://hcr.or.jp/en/exhibitors/",
-      "cancelled": false
-    },
-    {
-      "title": "日本國際福祉機器展",
-      "originalTitle": "日本國際福祉機器展",
-      "country": "日本",
-      "city": "東京",
-      "venue": "",
-      "region": "international",
-      "startDate": null,
-      "endDate": null,
-      "categories": [
-        "輔具",
-        "長照"
-      ],
-      "website": "https://hcr.or.jp/en/",
-      "sourceUrl": "https://hcr.or.jp/en/",
       "cancelled": false
     },
     {
