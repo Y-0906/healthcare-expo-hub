@@ -561,10 +561,9 @@ def main():
                             event_key(normalized)
                         ] = normalized
 
-            # 第二階段：HTML 網頁解析
-
-            if not found:
-
+                        # 第二階段：HTML 網頁解析
+            if not found or "rehacare.com" in source["url"]:
+               
                 print("切換 HTML 解析模式")
 
                 for event in extract_html_events(
