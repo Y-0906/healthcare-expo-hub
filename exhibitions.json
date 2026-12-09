@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 13:26:22",
+  "updatedAt": "2026-12-09 14:22:45",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -52,6 +52,23 @@
       ],
       "website": "https://www.chanchao.com.tw/ATLIFE/",
       "sourceUrl": "https://www.chanchao.com.tw/ATLIFE/",
+      "cancelled": false
+    },
+    {
+      "title": "德國國際復健暨輔具展 REHACARE",
+      "originalTitle": "德國國際復健暨輔具展 REHACARE",
+      "country": "德國",
+      "city": "杜塞道夫",
+      "venue": "",
+      "region": "international",
+      "startDate": "2027-09-15",
+      "endDate": "2027-09-18",
+      "categories": [
+        "輔具",
+        "長照"
+      ],
+      "website": "https://www.rehacare.com/",
+      "sourceUrl": "https://www.rehacare.com/",
       "cancelled": false
     },
     {
