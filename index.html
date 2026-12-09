@@ -499,28 +499,6 @@ $("reset").addEventListener("click", () => {
     render();
 });
 
-    $("search").value = "";
-
-      ["region", "country", "year", "month"]
-        .forEach(id => {
-            $(id).value = "";
-        });
-
-    $("status").value = "active";
-
-    selectedCategory = "";
-
-    document.querySelectorAll("[data-category]")
-        .forEach(button => {
-            button.classList.toggle(
-                "active",
-                button.dataset.category === ""
-            );
-        });
-
-    render();
-});
-
 async function loadExhibitions() {
 
     try {
