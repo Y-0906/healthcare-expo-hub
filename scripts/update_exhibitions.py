@@ -221,9 +221,49 @@ def extract_html_events(html, source):
                     "name": ""
                 }
             }]
-       # 其他官方展覽網站：暫時保留待確認資料
-    print("尚未辨識展覽日期，列入待確認")
+    # 德國輔具展 REHACARE
+    if "rehacare.com" in url:
+        pattern = (
+            r"([A-Za-z]+)\s+(\d{1,2})"
+            r"\s*[-–—]\s*(\d{1,2})"
+            r"\s*,\s*(\d{4})"
+        )
 
+        match = re.search(pattern, text, re.I)
+
+        if match:
+            month, sd, ed, year = match.groups()
+
+            start = datetime.strptime(
+                f"{month} {sd} {year}",
+                "%B %d %Y"
+            ).date()
+
+            end = date(
+                start.year,
+                start.month,
+                int(ed)
+            )
+
+            if end < start:
+                raise ValueError("REHACARE 展覽日期異常")
+
+            print("REHACARE HTML 解析成功")
+            print("開始日期：", start)
+            print("結束日期：", end)
+
+            return [{
+                "name": source["titleZh"],
+                "startDate": start.isoformat(),
+                "endDate": end.isoformat(),
+                "url": source["url"],
+                "location": {
+                    "name": ""
+                }
+            }] 
+        # 其他官方展覽網站：暫時保留待確認資料
+    print("尚未辨識展覽日期，列入待確認")
+    
     return [{
         "name": source["titleZh"],
         "startDate": None,
