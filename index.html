@@ -257,7 +257,8 @@ footer {
             </select>
 
             <select id="status" aria-label="展覽狀態">
-                <option value="">全部狀態</option>
+            <option value="active" selected>未結束展覽</option>
+            <option value="">全部狀態</option>
                 <option value="upcoming">即將開展</option>
                 <option value="ongoing">展覽中</option>
                 <option value="ended">已結束</option>
@@ -384,7 +385,11 @@ function render() {
             (!$("country").value || expo.country === $("country").value) &&
             (!$("year").value || expo.startDate?.slice(0, 4) === $("year").value) &&
             (!$("month").value || expo.startDate?.slice(5, 7) === $("month").value) &&
-            (!$("status").value || getStatus(expo) === $("status").value) &&
+            (
+    $("status").value === "active"
+        ? ["upcoming", "ongoing", "pending"].includes(getStatus(expo))
+        : (!$("status").value || getStatus(expo) === $("status").value)
+) &&
             (!selectedCategory || (expo.categories || []).includes(selectedCategory))
         );
     });
@@ -477,10 +482,12 @@ $("reset").addEventListener("click", () => {
 
     $("search").value = "";
 
-    ["region", "country", "year", "month", "status"]
+      ["region", "country", "year", "month"]
         .forEach(id => {
             $(id).value = "";
         });
+
+    $("status").value = "active";
 
     selectedCategory = "";
 
