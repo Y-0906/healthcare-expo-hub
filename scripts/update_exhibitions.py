@@ -281,7 +281,7 @@ def extract_html_events(html, source):
         context = text[max(0, match.start() - 40):match.start()]
 
         if not re.search(
-            r"展覽日期|展会日期|展会时间|展覽時間|開催期間|会期|展期",
+           r"展覽日期|展览日期|展会日期|展會日期|展会时间|展會時間|展覽時間|展览时间|開催期間|開催日程|会期|會期|展期|日期|時間|时间"
             context
         ):
             continue
@@ -547,18 +547,10 @@ def normalize(event, source):
 def event_key(event):
 
     return (
-        event.get(
-            "sourceUrl",
-            event.get("website", "")
-        ),
-        event.get(
-            "originalTitle",
-            event.get("title", "")
-        ),
+        event.get("title", "").strip(),
+        event.get("country", "").strip(),
         event.get("startDate") or ""
     )
-
-
 # =====================================
 # 主要自動蒐集程式
 # =====================================
