@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 22:33:21",
+  "updatedAt": "2026-12-10 22:50:06",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -208,15 +208,30 @@
       "website": "https://expo.taiwan-healthcare.org/zh/",
       "sourceUrl": "https://expo.taiwan-healthcare.org/zh/",
       "cancelled": false
+    },
+    {
+      "title": "台灣國際醫療暨健康照護展",
+      "originalTitle": "台灣國際醫療暨健康照護展",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "",
+      "region": "domestic",
+      "startDate": null,
+      "endDate": null,
+      "categories": [
+        "智慧醫療",
+        "輔具",
+        "遠距醫療",
+        "長照"
+      ],
+      "website": "https://tainan.taiwantrade.com/home",
+      "sourceUrl": "https://tainan.taiwantrade.com/home",
+      "cancelled": false
     }
   ],
   "updateReport": {
-    "successfulSources": 11,
+    "successfulSources": 12,
     "failedSources": [
-      {
-        "url": "https://www.medicaltaiwan.com.tw/zh-tw/menu/089055A5365EB33CD0636733C6861689/info.html",
-        "error": "來源不允許自動擷取"
-      },
       {
         "url": "https://www.himssconference.com/",
         "error": "來源不允許自動擷取"
