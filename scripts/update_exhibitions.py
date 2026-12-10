@@ -274,7 +274,8 @@ def extract_html_events(html, source):
     )
 
     candidates = set()
-
+    if "china-aid.com" in url:
+        print("CHINA AID 網頁文字：", text[:10000])
     for match in re.finditer(pattern, text):
         y, m, d, ey, em, ed = match.groups()
 
@@ -608,7 +609,15 @@ def main():
                         ] = normalized
 
                         # 第二階段：HTML 網頁解析
-            if not found or "rehacare.com" in source["url"]:
+            if (
+    not found
+    or not any(
+        event.get("startDate") and event.get("endDate")
+        for event in found.values()
+    )
+    or "rehacare.com" in url
+    or "china-aid.com" in url
+):
                
                 print("切換 HTML 解析模式")
 
