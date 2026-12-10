@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 22:26:58",
+  "updatedAt": "2026-12-10 22:33:21",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -54,6 +54,23 @@
       "cancelled": false
     },
     {
+      "title": "韓國國際醫療器材暨醫院設備展",
+      "originalTitle": "韓國國際醫療器材暨醫院設備展",
+      "country": "韓國",
+      "city": "首爾",
+      "venue": "COEX Convention & Exhibition Center",
+      "region": "international",
+      "startDate": "2027-03-18",
+      "endDate": "2027-03-21",
+      "categories": [
+        "智慧醫療",
+        "輔具"
+      ],
+      "website": "https://www.auma.de/en/find-your-fair/details/?tfd=seoul_kimes-internationale-ausstellung-fur-mediz_235335",
+      "sourceUrl": "https://www.auma.de/en/find-your-fair/details/?tfd=seoul_kimes-internationale-ausstellung-fur-mediz_235335",
+      "cancelled": false
+    },
+    {
       "title": "英國國際輔具暨無障礙生活展 Naidex",
       "originalTitle": "Naidex",
       "country": "英國",
@@ -103,6 +120,24 @@
       ],
       "website": "https://www.china-aid.com/guidebook",
       "sourceUrl": "https://www.china-aid.com/guidebook",
+      "cancelled": false
+    },
+    {
+      "title": "高齡健康產業博覽會",
+      "originalTitle": "高齡健康產業博覽會",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北世貿中心一館全區",
+      "region": "domestic",
+      "startDate": "2027-08-06",
+      "endDate": "2027-08-08",
+      "categories": [
+        "智慧醫療",
+        "輔具",
+        "長照"
+      ],
+      "website": "https://www.taiwan-healthcare.org/hats/zh/about.php",
+      "sourceUrl": "https://www.taiwan-healthcare.org/hats/zh/about.php",
       "cancelled": false
     },
     {
@@ -172,41 +207,6 @@
       ],
       "website": "https://expo.taiwan-healthcare.org/zh/",
       "sourceUrl": "https://expo.taiwan-healthcare.org/zh/",
-      "cancelled": false
-    },
-    {
-      "title": "韓國國際醫療器材暨醫院設備展",
-      "originalTitle": "韓國國際醫療器材暨醫院設備展",
-      "country": "韓國",
-      "city": "首爾",
-      "venue": "",
-      "region": "international",
-      "startDate": null,
-      "endDate": null,
-      "categories": [
-        "智慧醫療",
-        "輔具"
-      ],
-      "website": "https://www.auma.de/en/find-your-fair/details/?tfd=seoul_kimes-internationale-ausstellung-fur-mediz_235335",
-      "sourceUrl": "https://www.auma.de/en/find-your-fair/details/?tfd=seoul_kimes-internationale-ausstellung-fur-mediz_235335",
-      "cancelled": false
-    },
-    {
-      "title": "高齡健康產業博覽會",
-      "originalTitle": "高齡健康產業博覽會",
-      "country": "台灣",
-      "city": "台北",
-      "venue": "",
-      "region": "domestic",
-      "startDate": null,
-      "endDate": null,
-      "categories": [
-        "智慧醫療",
-        "輔具",
-        "長照"
-      ],
-      "website": "https://www.taiwan-healthcare.org/hats/zh/about.php",
-      "sourceUrl": "https://www.taiwan-healthcare.org/hats/zh/about.php",
       "cancelled": false
     }
   ],
