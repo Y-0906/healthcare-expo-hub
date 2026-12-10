@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 22:03:59",
+  "updatedAt": "2026-12-10 22:14:30",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -187,13 +187,31 @@
         "智慧醫療",
         "輔具"
       ],
-      "website": "https://www.kimes.kr/",
-      "sourceUrl": "https://www.kimes.kr/",
+      "website": "https://www.auma.de/en/find-your-fair/details/?tfd=seoul_kimes-internationale-ausstellung-fur-mediz_235335",
+      "sourceUrl": "https://www.auma.de/en/find-your-fair/details/?tfd=seoul_kimes-internationale-ausstellung-fur-mediz_235335",
+      "cancelled": false
+    },
+    {
+      "title": "高齡健康產業博覽會",
+      "originalTitle": "高齡健康產業博覽會",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "",
+      "region": "domestic",
+      "startDate": null,
+      "endDate": null,
+      "categories": [
+        "智慧醫療",
+        "輔具",
+        "長照"
+      ],
+      "website": "https://www.taiwan-healthcare.org/hats/zh/about.php",
+      "sourceUrl": "https://www.taiwan-healthcare.org/hats/zh/about.php",
       "cancelled": false
     }
   ],
   "updateReport": {
-    "successfulSources": 10,
+    "successfulSources": 11,
     "failedSources": [
       {
         "url": "https://www.medicaltaiwan.com.tw/zh-tw/menu/089055A5365EB33CD0636733C6861689/info.html",
