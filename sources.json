@@ -69,4 +69,26 @@
     "city": "香港",
     "categories": ["輔具", "長照", "智慧醫療"]
   }
+,
+  {
+    "url": "https://www.care-show.com/",
+    "titleZh": "日本高齡照護暨醫療科技展 Care Show Japan",
+    "country": "日本",
+    "city": "東京",
+    "categories": ["長照", "智慧醫療"]
+  },
+  {
+    "url": "https://www.china-aid.com/en/about-show",
+    "titleZh": "上海國際養老輔具暨康復醫療博覽會",
+    "country": "中國",
+    "city": "上海",
+    "categories": ["輔具", "長照"]
+  },
+  {
+    "url": "https://www.naidex.co.uk/",
+    "titleZh": "英國國際輔具暨無障礙生活展 Naidex",
+    "country": "英國",
+    "city": "伯明罕",
+    "categories": ["輔具", "長照"]
+  }
 ]
