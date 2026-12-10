@@ -352,16 +352,21 @@ function safeURL(value) {
 }
 
 function updateStats() {
-    $("totalCount").textContent = exhibitions.length;
+    const activeExhibitions = exhibitions.filter(e =>
+        ["upcoming", "ongoing", "pending"].includes(getStatus(e))
+    );
+
+    $("totalCount").textContent =
+        activeExhibitions.length;
 
     $("domesticCount").textContent =
-        exhibitions.filter(e => e.region === "domestic").length;
+        activeExhibitions.filter(e => e.region === "domestic").length;
 
     $("internationalCount").textContent =
-        exhibitions.filter(e => e.region === "international").length;
+        activeExhibitions.filter(e => e.region === "international").length;
 
     $("upcomingCount").textContent =
-        exhibitions.filter(e => getStatus(e) === "upcoming").length;
+        activeExhibitions.filter(e => getStatus(e) === "upcoming").length;
 }
 
 function render() {
