@@ -326,10 +326,78 @@ def extract_html_events(html, source):
                     }
                 }]
 
-    # 韓國 KIMES 與台灣高齡健康產業博覽會
-    if "auma.de" in url or "/hats/" in url:
-        print("展覽來源：", source["titleZh"])
-        print("網頁文字：", text[:15000])
+    
+    # 韓國 KIMES
+    if "auma.de" in url:
+        match = re.search(
+            r"Date\s+(\d{1,2})\.(\d{1,2})\.\s*[-–—]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})",
+            text
+        )
+
+        if match:
+            sd, sm, ed, em, y = map(int, match.groups())
+
+            start = date(y, sm, sd)
+            end = date(y, em, ed)
+
+            venue_match = re.search(
+                r"Fairgrounds\s+(.*?)\s+Seoul",
+                text
+            )
+
+            if end >= start:
+                print("KIMES 日期解析成功", start, end)
+
+                return [{
+                    "name": source["titleZh"],
+                    "startDate": start.isoformat(),
+                    "endDate": end.isoformat(),
+                    "url": source["url"],
+                    "location": {
+                        "name": venue_match.group(1).strip() if venue_match else ""
+                    }
+                }]
+
+    # 台灣高齡健康產業博覽會
+    if "/hats/" in url:
+        section = re.search(
+            r"展覽時間\s*(.*?)\s*展覽地點",
+            text
+        )
+
+        if section:
+            matches = re.findall(
+                r"(\d{4})\.(\d{1,2})\.(\d{1,2})",
+                section.group(1)
+            )
+
+            dates = [
+                date(int(y), int(m), int(d))
+                for y, m, d in matches
+            ]
+
+            venue_match = re.search(
+                r"展覽地點\s*(.*?)\s*\(",
+                text
+            )
+
+            if dates:
+                start = min(dates)
+                end = max(dates)
+
+                print("高齡健康產業博覽會解析成功", start, end)
+
+                return [{
+                    "name": source["titleZh"],
+                    "startDate": start.isoformat(),
+                    "endDate": end.isoformat(),
+                    "url": source["url"],
+                    "location": {
+                        "name": venue_match.group(1).strip() if venue_match else ""
+                    }
+                }]
+
+
     candidates = set()
     if "china-aid.com" in url:
         print("CHINA AID 網頁文字：", text[:10000])
