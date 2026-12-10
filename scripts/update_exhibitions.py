@@ -780,6 +780,62 @@ def main():
             print("-" * 40)
             print("讀取來源：", url)
 
+                        if source.get("titleZh") == "台灣國際醫療暨健康照護展":
+                backup_url = "https://taoyuan.taiwantrade.com/home"
+
+                html = fetch_page(backup_url)
+
+                p = VisibleTextParser()
+                p.feed(html)
+
+                content = " ".join(p.parts)
+                content = re.sub(r"\s+", " ", content)
+
+                matches = re.findall(
+                    r"(\d{4}/\d{1,2}/\d{1,2})\s*"
+                    r"[~～–—-]\s*"
+                    r"(\d{4}/\d{1,2}/\d{1,2})\s*"
+                    r"MEDICAL TAIWAN\b",
+                    content,
+                    re.IGNORECASE
+                )
+
+                candidates = set()
+
+                for a, b in matches:
+                    start = datetime.strptime(a, "%Y/%m/%d").date()
+                    end = datetime.strptime(b, "%Y/%m/%d").date()
+
+                    if end >= date.today() and 0 <= (end - start).days <= 14:
+                        candidates.add((start, end))
+
+                if len(candidates) != 1:
+                    raise RuntimeError("無法唯一確認 Medical Taiwan 展期")
+
+                start, end = next(iter(candidates))
+
+                event = {
+                    "name": source["titleZh"],
+                    "startDate": start.isoformat(),
+                    "endDate": end.isoformat(),
+                    "url": "https://www.medicaltaiwan.com.tw/"
+                }
+
+                normalized = normalize(event, source)
+                normalized["sourceUrl"] = backup_url
+
+                for key, old in list(exhibitions.items()):
+                    if old.get("title") == source["titleZh"]:
+                        if not old.get("startDate") or old["startDate"][:4] == str(start.year):
+                            normalized["venue"] = old.get("venue", "")
+                            del exhibitions[key]
+
+                exhibitions[event_key(normalized)] = normalized
+                success += 1
+
+                print("Medical Taiwan 自動更新成功", start, end)
+                continue
+
             html = fetch_page(url)
 
             parser = EventParser()
