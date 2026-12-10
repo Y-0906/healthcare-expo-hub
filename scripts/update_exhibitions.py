@@ -861,7 +861,19 @@ def main():
             })
 
             print("來源讀取失敗：", error)
+    # 固定展覽官方網站，避免錯誤連結
+    official_websites = {
+        "台灣國際醫療暨健康照護展":
+            "https://www.medicaltaiwan.com.tw/",
+        "台灣醫療科技展":
+            "https://expo.taiwan-healthcare.org/zh/"
+    }
 
+    for event in exhibitions.values():
+        title = event.get("title", "")
+
+        if title in official_websites:
+            event["website"] = official_websites[title]
     if success == 0:
         raise RuntimeError(
             "沒有成功的資料來源，保留原有資料"
