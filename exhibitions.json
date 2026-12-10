@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 21:49:49",
+  "updatedAt": "2026-12-10 21:56:19",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -34,6 +34,23 @@
       ],
       "website": "https://www.medica-tradefair.com/",
       "sourceUrl": "https://www.medica-tradefair.com/",
+      "cancelled": false
+    },
+    {
+      "title": "日本高齡照護暨醫療科技展 Care Show Japan",
+      "originalTitle": "日本高齡照護暨醫療科技展 Care Show Japan",
+      "country": "日本",
+      "city": "東京",
+      "venue": "東京ビッグサイト 西ホール",
+      "region": "international",
+      "startDate": "2027-03-17",
+      "endDate": "2027-03-19",
+      "categories": [
+        "智慧醫療",
+        "長照"
+      ],
+      "website": "https://www.care-show.com/exhibit/",
+      "sourceUrl": "https://www.care-show.com/exhibit/",
       "cancelled": false
     },
     {
@@ -123,6 +140,24 @@
       "cancelled": false
     },
     {
+      "title": "新加坡亞洲國際醫療展",
+      "originalTitle": "新加坡亞洲國際醫療展",
+      "country": "新加坡",
+      "city": "新加坡",
+      "venue": "Marina Bay Sands, Singapore",
+      "region": "international",
+      "startDate": "2028-09-13",
+      "endDate": "2028-09-15",
+      "categories": [
+        "智慧醫療",
+        "輔具",
+        "長照"
+      ],
+      "website": "https://www.medicalfair-asia.com/event-overview/",
+      "sourceUrl": "https://www.medicalfair-asia.com/event-overview/",
+      "cancelled": false
+    },
+    {
       "title": "台灣醫療科技展",
       "originalTitle": "台灣醫療科技展",
       "country": "台灣",
@@ -140,24 +175,6 @@
       "cancelled": false
     },
     {
-      "title": "新加坡亞洲國際醫療展",
-      "originalTitle": "新加坡亞洲國際醫療展",
-      "country": "新加坡",
-      "city": "新加坡",
-      "venue": "",
-      "region": "international",
-      "startDate": null,
-      "endDate": null,
-      "categories": [
-        "智慧醫療",
-        "輔具",
-        "長照"
-      ],
-      "website": "https://www.medicalfair-asia.com/event-overview/",
-      "sourceUrl": "https://www.medicalfair-asia.com/event-overview/",
-      "cancelled": false
-    },
-    {
       "title": "韓國國際醫療器材暨醫院設備展",
       "originalTitle": "韓國國際醫療器材暨醫院設備展",
       "country": "韓國",
@@ -172,23 +189,6 @@
       ],
       "website": "https://www.kimes.kr/",
       "sourceUrl": "https://www.kimes.kr/",
-      "cancelled": false
-    },
-    {
-      "title": "日本高齡照護暨醫療科技展 Care Show Japan",
-      "originalTitle": "日本高齡照護暨醫療科技展 Care Show Japan",
-      "country": "日本",
-      "city": "東京",
-      "venue": "",
-      "region": "international",
-      "startDate": null,
-      "endDate": null,
-      "categories": [
-        "智慧醫療",
-        "長照"
-      ],
-      "website": "https://www.care-show.com/exhibit/",
-      "sourceUrl": "https://www.care-show.com/exhibit/",
       "cancelled": false
     }
   ],
