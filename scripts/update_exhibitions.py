@@ -262,6 +262,60 @@ def extract_html_events(html, source):
                 }
             }] 
         # 其他官方展覽網站：暫時保留待確認資料
+        # 通用中文及日文展覽日期辨識
+    pattern = (
+        r"(\d{4})\s*年\s*"
+        r"(\d{1,2})\s*月\s*"
+        r"(\d{1,2})\s*日?"
+        r"\s*[-–—~～至到]\s*"
+        r"(?:(\d{4})\s*年\s*)?"
+        r"(?:(\d{1,2})\s*月\s*)?"
+        r"(\d{1,2})\s*日"
+    )
+
+    candidates = set()
+
+    for match in re.finditer(pattern, text):
+        y, m, d, ey, em, ed = match.groups()
+
+        context = text[max(0, match.start() - 40):match.start()]
+
+        if not re.search(
+            r"展覽日期|展会日期|展会时间|展覽時間|開催期間|会期|展期",
+            context
+        ):
+            continue
+
+        try:
+            start = date(int(y), int(m), int(d))
+            end = date(
+                int(ey or y),
+                int(em or m),
+                int(ed)
+            )
+
+            if end >= start:
+                candidates.add((start, end))
+
+        except ValueError:
+            continue
+
+    if len(candidates) == 1:
+        start, end = next(iter(candidates))
+
+        print("通用中文及日文日期解析成功")
+        print("開始日期：", start)
+        print("結束日期：", end)
+
+        return [{
+            "name": source["titleZh"],
+            "startDate": start.isoformat(),
+            "endDate": end.isoformat(),
+            "url": source["url"],
+            "location": {
+                "name": ""
+            }
+        }]
     print("尚未辨識展覽日期，列入待確認")
     
     return [{
