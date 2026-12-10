@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 23:28:47",
+  "updatedAt": "2026-12-10 23:50:12",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -234,7 +234,7 @@
     "failedSources": [
       {
         "url": "https://medicaex.com/events/medical-taiwan/",
-        "error": "來源不允許自動擷取"
+        "error": "無法唯一確認 Medical Taiwan 展期"
       },
       {
         "url": "https://www.himssconference.com/",
