@@ -780,7 +780,7 @@ def main():
             print("-" * 40)
             print("讀取來源：", url)
 
-                        if source.get("titleZh") == "台灣國際醫療暨健康照護展":
+            if source.get("titleZh") == "台灣國際醫療暨健康照護展":
                 backup_url = "https://taoyuan.taiwantrade.com/home"
 
                 html = fetch_page(backup_url)
