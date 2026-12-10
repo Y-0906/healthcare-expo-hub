@@ -56,7 +56,7 @@
     "categories": ["輔具", "智慧醫療", "長照"]
   },
   {
-    "url": "https://www.kimes.kr/",
+    "url": "https://www.auma.de/en/find-your-fair/details/?tfd=seoul_kimes-internationale-ausstellung-fur-mediz_235335",
     "titleZh": "韓國國際醫療器材暨醫院設備展",
     "country": "韓國",
     "city": "首爾",
@@ -89,6 +89,13 @@
     "titleZh": "英國國際輔具暨無障礙生活展 Naidex",
     "country": "英國",
     "city": "伯明罕",
-    "categories": ["輔具", "長照"]
+        "categories": ["輔具", "長照"]
+  },
+  {
+    "url": "https://www.taiwan-healthcare.org/hats/zh/about.php",
+    "titleZh": "高齡健康產業博覽會",
+    "country": "台灣",
+    "city": "台北",
+    "categories": ["輔具", "長照", "智慧醫療"]
   }
 ]
