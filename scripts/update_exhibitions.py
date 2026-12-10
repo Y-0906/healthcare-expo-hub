@@ -326,7 +326,10 @@ def extract_html_events(html, source):
                     }
                 }]
 
-
+    # 韓國 KIMES 與台灣高齡健康產業博覽會
+    if "auma.de" in url or "/hats/" in url:
+        print("展覽來源：", source["titleZh"])
+        print("網頁文字：", text[:15000])
     candidates = set()
     if "china-aid.com" in url:
         print("CHINA AID 網頁文字：", text[:10000])
