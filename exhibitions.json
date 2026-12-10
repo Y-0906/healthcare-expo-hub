@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 21:43:17",
+  "updatedAt": "2026-12-10 21:49:49",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -153,8 +153,8 @@
         "輔具",
         "長照"
       ],
-      "website": "https://www.medicalfair-asia.com/",
-      "sourceUrl": "https://www.medicalfair-asia.com/",
+      "website": "https://www.medicalfair-asia.com/event-overview/",
+      "sourceUrl": "https://www.medicalfair-asia.com/event-overview/",
       "cancelled": false
     },
     {
@@ -187,8 +187,8 @@
         "智慧醫療",
         "長照"
       ],
-      "website": "https://www.care-show.com/",
-      "sourceUrl": "https://www.care-show.com/",
+      "website": "https://www.care-show.com/exhibit/",
+      "sourceUrl": "https://www.care-show.com/exhibit/",
       "cancelled": false
     }
   ],
