@@ -397,7 +397,10 @@ def extract_html_events(html, source):
                     }
                 }]
 
-
+    # 台灣兩大醫療展日期檢查
+    if "tainan.taiwantrade.com" in url or "expo.taiwan-healthcare.org" in url:
+        print("展覽來源：", source["titleZh"])
+        print("醫療展網頁文字：", text[:30000])
     candidates = set()
     if "china-aid.com" in url:
         print("CHINA AID 網頁文字：", text[:10000])
