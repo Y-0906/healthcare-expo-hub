@@ -273,6 +273,60 @@ def extract_html_events(html, source):
         r"(\d{1,2})\s*日"
     )
 
+    # 日本 Care Show Japan
+    if "care-show.com" in url:
+        match = re.search(
+            r"会\s*期\s*[:：]?\s*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*\([^)]*\)\s*[・、]\s*(?:\d{1,2}日\s*\([^)]*\)\s*[・、]\s*)*(\d{1,2})日",
+            text
+        )
+
+        if match:
+            y, m, sd, ed = map(int, match.groups())
+            start = date(y, m, sd)
+            end = date(y, m, ed)
+
+            if end >= start:
+                return [{
+                    "name": source["titleZh"],
+                    "startDate": start.isoformat(),
+                    "endDate": end.isoformat(),
+                    "url": source["url"],
+                    "location": {
+                        "name": "東京ビッグサイト 西ホール"
+                    }
+                }]
+
+    # 新加坡 Medical Fair Asia
+    if "medicalfair-asia.com" in url:
+        match = re.search(
+            r"Event Date\s*[:：]?\s*(\d{1,2})\s+([A-Za-z]+)\s*[-–—]\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})",
+            text,
+            re.I
+        )
+
+        if match:
+            sd, sm, ed, em, y = match.groups()
+
+            start = datetime.strptime(
+                f"{sd} {sm[:3]} {y}", "%d %b %Y"
+            ).date()
+
+            end = datetime.strptime(
+                f"{ed} {em[:3]} {y}", "%d %b %Y"
+            ).date()
+
+            if end >= start:
+                return [{
+                    "name": source["titleZh"],
+                    "startDate": start.isoformat(),
+                    "endDate": end.isoformat(),
+                    "url": source["url"],
+                    "location": {
+                        "name": "Marina Bay Sands, Singapore"
+                    }
+                }]
+
+
     candidates = set()
     if "china-aid.com" in url:
         print("CHINA AID 網頁文字：", text[:10000])
