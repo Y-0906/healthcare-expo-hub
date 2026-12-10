@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 18:16:38",
+  "updatedAt": "2026-12-10 20:46:30",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -34,6 +34,23 @@
       ],
       "website": "https://www.medica-tradefair.com/",
       "sourceUrl": "https://www.medica-tradefair.com/",
+      "cancelled": false
+    },
+    {
+      "title": "英國國際輔具暨無障礙生活展 Naidex",
+      "originalTitle": "Naidex",
+      "country": "英國",
+      "city": "伯明罕",
+      "venue": "NEC Birmingham",
+      "region": "international",
+      "startDate": "2027-03-23",
+      "endDate": "2027-03-24",
+      "categories": [
+        "輔具",
+        "長照"
+      ],
+      "website": "https://www.naidex.co.uk/",
+      "sourceUrl": "https://www.naidex.co.uk/",
       "cancelled": false
     },
     {
@@ -139,10 +156,44 @@
       "website": "https://www.kimes.kr/",
       "sourceUrl": "https://www.kimes.kr/",
       "cancelled": false
+    },
+    {
+      "title": "日本高齡照護暨醫療科技展 Care Show Japan",
+      "originalTitle": "日本高齡照護暨醫療科技展 Care Show Japan",
+      "country": "日本",
+      "city": "東京",
+      "venue": "",
+      "region": "international",
+      "startDate": null,
+      "endDate": null,
+      "categories": [
+        "智慧醫療",
+        "長照"
+      ],
+      "website": "https://www.care-show.com/",
+      "sourceUrl": "https://www.care-show.com/",
+      "cancelled": false
+    },
+    {
+      "title": "上海國際養老輔具暨康復醫療博覽會",
+      "originalTitle": "上海國際養老輔具暨康復醫療博覽會",
+      "country": "中國",
+      "city": "上海",
+      "venue": "",
+      "region": "international",
+      "startDate": null,
+      "endDate": null,
+      "categories": [
+        "輔具",
+        "長照"
+      ],
+      "website": "https://www.china-aid.com/en/about-show",
+      "sourceUrl": "https://www.china-aid.com/en/about-show",
+      "cancelled": false
     }
   ],
   "updateReport": {
-    "successfulSources": 7,
+    "successfulSources": 10,
     "failedSources": [
       {
         "url": "https://www.medicaltaiwan.com.tw/zh-tw/menu/089055A5365EB33CD0636733C6861689/info.html",
