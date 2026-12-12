@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 19:29:08",
+  "updatedAt": "2026-12-12 19:48:42",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -230,7 +230,7 @@
     }
   ],
   "updateReport": {
-    "successfulSources": 11,
+    "successfulSources": 10,
     "failedSources": [
       {
         "url": "https://medicaex.com/events/medical-taiwan/",
@@ -239,6 +239,10 @@
       {
         "url": "https://www.himssconference.com/",
         "error": "來源不允許自動擷取"
+      },
+      {
+        "url": "https://www.auma.de/en/find-your-fair/details/?tfd=seoul_kimes-internationale-ausstellung-fur-mediz_235335",
+        "error": "The read operation timed out"
       },
       {
         "url": "https://gies.hk/",
