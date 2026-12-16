@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 23:59:06",
+  "updatedAt": "2026-12-16 17:45:08",
   "exhibitions": [
     {
       "title": "德國國際復健暨輔具展 REHACARE",
@@ -227,27 +227,10 @@
       "website": "https://www.medicaltaiwan.com.tw/",
       "sourceUrl": "https://www.medicaltaiwan.com.tw/",
       "cancelled": false
-    },
-    {
-      "title": "英國國際輔具暨無障礙生活展 Naidex",
-      "originalTitle": "英國國際輔具暨無障礙生活展 Naidex",
-      "country": "英國",
-      "city": "伯明罕",
-      "venue": "",
-      "region": "international",
-      "startDate": null,
-      "endDate": null,
-      "categories": [
-        "輔具",
-        "長照"
-      ],
-      "website": "https://www.naidex.co.uk/",
-      "sourceUrl": "https://www.naidex.co.uk/",
-      "cancelled": false
     }
   ],
   "updateReport": {
-    "successfulSources": 10,
+    "successfulSources": 9,
     "failedSources": [
       {
         "url": "https://medicaex.com/events/medical-taiwan/",
@@ -260,6 +243,10 @@
       {
         "url": "https://www.himssconference.com/",
         "error": "來源不允許自動擷取"
+      },
+      {
+        "url": "https://www.auma.de/en/find-your-fair/details/?tfd=seoul_kimes-internationale-ausstellung-fur-mediz_235335",
+        "error": "The read operation timed out"
       },
       {
         "url": "https://gies.hk/",
